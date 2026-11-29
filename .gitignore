@@ -6,6 +6,7 @@ target
 .DS_Store
 .VSCodeCounter
 .pnpm-store
+.workbuddy
 
 .env.local
 **/.env.local

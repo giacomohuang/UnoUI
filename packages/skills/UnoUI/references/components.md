@@ -12,7 +12,7 @@ Use this file as the first stop for component work. Load only the reference file
 | `Input`, `Autocomplete`, `InputTag`, `InputI18n`, `InputOtp`                                     | `inputs.md`            |
 | `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `Select`                           | `selection.md`         |
 | `DatePicker`, `RangePicker`, `TimePicker`, `TimeRangePicker`, `Slider`, `ColorPicker`            | `date-numeric.md`      |
-| `ImageEditor`                                                                                    | `media.md`             |
+| `ImageEditor`, `IconPicker`                                                                      | `media.md`             |
 | `Form`, `FormItem`, validation rules/exposes                                                     | `form.md`              |
 | `Table`, `Pagination`, `Progress`, `Skeleton`, `Badge`, `BadgeRibbon`, `QRCode`, `MillerColumns` | `data-display.md`      |
 | `Alert`, `message`, `MessageContainer`, `Modal`, `Drawer`, `Tooltip`, `Popconfirm`, `Dropdown`   | `feedback-overlays.md` |
@@ -47,6 +47,7 @@ Use this file as the first stop for component work. Load only the reference file
 | `Input`, `Autocomplete`, `InputTag`, `InputI18n` | `@mcistudio/unoui-vue/input`         | `inputs.md`            |
 | `InputOtp`                                       | `@mcistudio/unoui-vue/inputOtp`      | `inputs.md`            |
 | `ImageEditor`                                    | `@mcistudio/unoui-vue/imageeditor`   | `media.md`             |
+| `IconPicker`                                     | `@mcistudio/unoui-vue/iconpicker`    | `media.md`             |
 | `message`, `Message`, `MessageContainer`         | `@mcistudio/unoui-vue/message`       | `feedback-overlays.md` |
 | `MillerColumns`                                  | `@mcistudio/unoui-vue/millercolumns` | `data-display.md`      |
 | `Modal`                                          | `@mcistudio/unoui-vue/modal`         | `feedback-overlays.md` |

@@ -18,6 +18,7 @@ Use this reference when setting up `@mcistudio/unoui-vue` in a Vue 3 project or 
 - Source package in this repository: `packages/vue`
 - Package visibility: public on npm
 - Peer dependencies: `vue ^3.5.0`, `vue-i18n ^11.0.0`, `unocss ^66.7.3`, `@unocss/preset-icons ^66.7.3`
+- Runtime dependencies installed automatically: `@iconify/vue` (used by `IconPicker`), `async-validator`, `class-variance-authority`, `clsx`, `cropperjs`, `dayjs`, `simplebar-vue`
 - Main exports:
   - Root: `@mcistudio/unoui-vue`
   - Styles: `@mcistudio/unoui-vue/style.css`
@@ -78,6 +79,7 @@ For a monorepo workspace where UnoUI is linked directly from source, replace `co
 - Dark mode is driven by `[data-theme="dark"]`; light mode is `[data-theme="light"]` or `:root`.
 - Icons are Iconify/UnoCSS classes such as `i-lucide:search`, `i-lucide:x`, and `i-ant-design:swap-right-outlined`.
 - If icons render as blank boxes, check `presetUnoUI()` is active and UnoCSS is scanning the file that contains the icon class.
+- `IconPicker` renders Iconify icons at runtime through its bundled `@iconify/vue` dependency, so the app does not need extra icon setup, but the browser must be able to reach an Iconify HTTP API (`https://api.iconify.design` by default, override with the `api-base` prop). Air-gapped deployments need a self-hosted Iconify server, otherwise keep the picker hidden and let users type an icon class name.
 
 ## Global Config
 
