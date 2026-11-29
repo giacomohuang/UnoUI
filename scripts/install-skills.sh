@@ -8,9 +8,13 @@ MODE="install"
 REQUESTED_TOOLS=""
 SELECT_ALL="false"
 
-TOOL_IDS=(codex claude cursor gemini copilot opencode)
+TOOL_IDS=(codex claude cursor gemini copilot opencode workbuddy)
 SELECTED_TOOLS=()
 SELECTED_TOOL_COUNT=0
+
+EXCLUDE_PATTERNS=()
+RSYNC_EXCLUDES=()
+DIFF_EXCLUDES=()
 
 usage() {
   cat <<'USAGE'
@@ -36,10 +40,12 @@ Supported tools:
   gemini              Gemini CLI
   copilot             GitHub Copilot
   opencode            OpenCode
+  workbuddy           WorkBuddy
 
 Environment overrides:
   CODEX_SKILLS_DIR, CLAUDE_SKILLS_DIR, CURSOR_SKILLS_DIR,
-  GEMINI_SKILLS_DIR, COPILOT_SKILLS_DIR, OPENCODE_SKILLS_DIR
+  GEMINI_SKILLS_DIR, COPILOT_SKILLS_DIR, OPENCODE_SKILLS_DIR,
+  WORKBUDDY_SKILLS_DIR
 USAGE
 }
 
@@ -107,6 +113,7 @@ tool_label() {
     gemini) echo "Gemini CLI" ;;
     copilot) echo "GitHub Copilot" ;;
     opencode) echo "OpenCode" ;;
+    workbuddy) echo "WorkBuddy" ;;
     *) return 1 ;;
   esac
 }
@@ -119,7 +126,16 @@ tool_skills_dir() {
     gemini) echo "${GEMINI_SKILLS_DIR:-${GEMINI_HOME:-${HOME}/.gemini}/skills}" ;;
     copilot) echo "${COPILOT_SKILLS_DIR:-${COPILOT_HOME:-${HOME}/.copilot}/skills}" ;;
     opencode) echo "${OPENCODE_SKILLS_DIR:-${OPENCODE_HOME:-${XDG_CONFIG_HOME:-${HOME}/.config}/opencode}/skills}" ;;
+    workbuddy) echo "${WORKBUDDY_SKILLS_DIR:-${WORKBUDDY_HOME:-${HOME}/.workbuddy}/skills}" ;;
     *) return 1 ;;
+  esac
+}
+
+# WorkBuddy 会在技能目录写入自身维护的元数据，同步时不能删除或校验它。
+tool_managed_files() {
+  case "$1" in
+    workbuddy) echo "_user_meta.json" ;;
+    *) echo "" ;;
   esac
 }
 
@@ -134,6 +150,7 @@ normalize_tool() {
     gemini|gemini-cli) echo "gemini" ;;
     copilot|github-copilot) echo "copilot" ;;
     opencode|open-code) echo "opencode" ;;
+    workbuddy|work-buddy|wb) echo "workbuddy" ;;
     *)
       echo "不支持的工具: $1" >&2
       echo "可选工具: ${TOOL_IDS[*]}" >&2
@@ -207,7 +224,7 @@ select_tools_interactively() {
   IFS="${old_ifs}"
 
   for item in "${requested_items[@]}"; do
-    if [[ "${item}" =~ ^[1-6]$ ]]; then
+    if [[ "${item}" =~ ^[0-9]+$ ]] && (( item >= 1 && item <= ${#TOOL_IDS[@]} )); then
       add_tool "${TOOL_IDS[$((item - 1))]}"
     else
       echo "无效选择: ${item}" >&2
@@ -230,30 +247,53 @@ verify_source() {
   fi
 }
 
+# 组装同步与校验的排除参数：固定忽略 .DS_Store，再加上工具自行维护的文件。
+collect_excludes() {
+  local tool="$1"
+  local name
+
+  EXCLUDE_PATTERNS=('.DS_Store')
+  for name in $(tool_managed_files "${tool}"); do
+    EXCLUDE_PATTERNS+=("${name}")
+  done
+
+  RSYNC_EXCLUDES=()
+  DIFF_EXCLUDES=()
+  for name in "${EXCLUDE_PATTERNS[@]}"; do
+    RSYNC_EXCLUDES+=("--exclude=${name}")
+    DIFF_EXCLUDES+=("--exclude=${name}")
+  done
+}
+
 sync_skill() {
   local source_dir="$1"
   local target_dir="$2"
+  local tool="$3"
 
+  collect_excludes "${tool}"
   mkdir -p "${target_dir}"
 
   if [[ "${MODE}" == "dry-run" ]]; then
-    rsync -ain --delete --exclude='.DS_Store' "${source_dir}/" "${target_dir}/"
+    rsync -ain --delete "${RSYNC_EXCLUDES[@]}" "${source_dir}/" "${target_dir}/"
     return
   fi
 
-  rsync -a --delete --exclude='.DS_Store' "${source_dir}/" "${target_dir}/"
+  rsync -a --delete "${RSYNC_EXCLUDES[@]}" "${source_dir}/" "${target_dir}/"
 }
 
 check_skill() {
   local source_dir="$1"
   local target_dir="$2"
+  local tool="$3"
+
+  collect_excludes "${tool}"
 
   if [[ ! -d "${target_dir}" ]]; then
     echo "已安装技能目录不存在: ${target_dir}" >&2
     return 1
   fi
 
-  diff -qr --exclude='.DS_Store' "${source_dir}" "${target_dir}"
+  diff -qr "${DIFF_EXCLUDES[@]}" "${source_dir}" "${target_dir}"
 }
 
 install_skill() {
@@ -269,14 +309,14 @@ install_skill() {
   echo "==> $(tool_label "${tool}"): ${source_dir} -> ${target_dir}"
 
   if [[ "${MODE}" != "check" ]]; then
-    sync_skill "${source_dir}" "${target_dir}"
+    sync_skill "${source_dir}" "${target_dir}" "${tool}"
   fi
 
   if [[ "${MODE}" == "dry-run" ]]; then
     return
   fi
 
-  check_skill "${source_dir}" "${target_dir}"
+  check_skill "${source_dir}" "${target_dir}" "${tool}"
 }
 
 require_command rsync

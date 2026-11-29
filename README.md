@@ -53,6 +53,7 @@ pnpm skills:install
 | Gemini CLI     | `~/.gemini/skills`          |
 | GitHub Copilot | `~/.copilot/skills`         |
 | OpenCode       | `~/.config/opencode/skills` |
+| WorkBuddy      | `~/.workbuddy/skills`       |
 
 在 CI 或脚本中，可以直接指定工具或全选：
 
@@ -62,7 +63,7 @@ scripts/install-skills.sh --all
 scripts/install-skills.sh --check --all
 ```
 
-未指定工具且没有交互终端时，脚本默认检查或安装 Codex 技能。各工具的目标目录可以通过对应的 `*_SKILLS_DIR` 环境变量覆盖。
+未指定工具且没有交互终端时，脚本默认检查或安装 Codex 技能。各工具的目标目录可以通过对应的 `*_SKILLS_DIR` 环境变量覆盖。WorkBuddy 会在技能目录中维护 `_user_meta.json`，安装脚本同步时会保留它。
 
 ## 快速开始
 

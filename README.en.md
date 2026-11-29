@@ -53,6 +53,7 @@ In an interactive terminal, the script lets you choose one or more tools or ente
 | Gemini CLI     | `~/.gemini/skills`          |
 | GitHub Copilot | `~/.copilot/skills`         |
 | OpenCode       | `~/.config/opencode/skills` |
+| WorkBuddy      | `~/.workbuddy/skills`       |
 
 For CI or other non-interactive environments, specify the tools or select all:
 
@@ -62,7 +63,7 @@ scripts/install-skills.sh --all
 scripts/install-skills.sh --check --all
 ```
 
-When no tool is specified without an interactive terminal, the script defaults to Codex. Override any target directory with the corresponding `*_SKILLS_DIR` environment variable.
+When no tool is specified without an interactive terminal, the script defaults to Codex. Override any target directory with the corresponding `*_SKILLS_DIR` environment variable. WorkBuddy keeps its own `_user_meta.json` inside the skill directory; the install script preserves that file.
 
 ## Quick Start
 
