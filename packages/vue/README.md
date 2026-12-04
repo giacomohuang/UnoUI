@@ -98,7 +98,7 @@ Set `data-theme="dark"` on the document root to enable the dark theme. The light
 | --------------------- | --------------------------------------------------------------------------------------------- |
 | Layout                | `Splitter`, `SplitterPanel`                                                                   |
 | General               | `Button`, `ButtonGroup`, `Tag`, `Badge`, `BadgeRibbon`                                        |
-| Form                  | `Form`, `FormItem`, `Input`, `Autocomplete`, `InputTag`, `InputI18n`, `InputOtp`              |
+| Form                  | `Form`, `FormItem`, `Input`, `Autocomplete`, `InputTag`, `InputI18n`, `Captcha`, `InputOtp`   |
 | Selection             | `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `Select`                        |
 | Date and numeric      | `DatePicker`, `RangePicker`, `TimePicker`, `TimeRangePicker`, `Slider`, `ColorPicker`, `Rate` |
 | Media                 | `ImageEditor`                                                                                 |

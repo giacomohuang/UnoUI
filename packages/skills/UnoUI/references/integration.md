@@ -83,7 +83,7 @@ For a monorepo workspace where UnoUI is linked directly from source, replace `co
 
 ## Global Config
 
-Use `configureUnoUI` when components need host app language, language options, RTL language keys, or translation service.
+Use `configureUnoUI` when components need host app language, language options, RTL language keys, translation service, or a graphic captcha backend adapter.
 
 ```ts
 import { configureUnoUI } from '@mcistudio/unoui-vue/config'
@@ -98,11 +98,26 @@ configureUnoUI({
   translate: async ({ q, from, to }) => {
     const result = await translateText({ q, from, to })
     return result.text
+  },
+  captcha: {
+    async getChallenge({ signal }) {
+      return (await fetch('/api/captcha/challenge', { signal, cache: 'no-store' })).json()
+    },
+    async verify({ challengeId, answer }, { signal }) {
+      return (
+        await fetch('/api/captcha/verify', {
+          method: 'POST',
+          signal,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ challengeId, answer })
+        })
+      ).json()
+    }
   }
 })
 ```
 
-Defaults include many languages and `zh-CN` as the default locale. `InputI18n` uses this config.
+Defaults include many languages and `zh-CN` as the default locale. `InputI18n` uses this config. `Captcha` uses `captcha` when no per-instance `provider` is supplied; the host must keep challenge generation and answer verification on its backend. For OCR resistance, generate readable but distorted PNG/WebP challenges server-side instead of SVG text, and enforce short TTLs, attempt limits, and one-time tickets.
 
 ## Import Rules
 

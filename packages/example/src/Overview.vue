@@ -244,6 +244,7 @@ const componentGroups = [
     icon: "i-lucide:text-cursor-input",
     links: [
       { label: "Input", path: "/ui/input" },
+      { label: "Captcha", path: "/ui/captcha" },
       { label: "InputOtp", path: "/ui/input-otp" },
       { label: "DatePicker", path: "/ui/datepicker" },
       { label: "TimePicker", path: "/ui/timepicker" },

@@ -102,6 +102,7 @@ const showcaseIndex: ShowcaseNavItem[] = [
   { slug: 'splitter', label: 'Splitter 分隔面板', path: '/ui/splitter', component: defineAsyncComponent(() => import('./Splitter.vue')) },
   { slug: 'button', label: 'Button 按钮', path: '/ui/button', component: defineAsyncComponent(() => import('./Button.vue')) },
   { slug: 'input', label: 'Input 输入框', path: '/ui/input', component: defineAsyncComponent(() => import('./Input.vue')) },
+  { slug: 'captcha', label: 'Captcha 图形验证码', path: '/ui/captcha', component: defineAsyncComponent(() => import('./Captcha.vue')) },
   { slug: 'input-otp', label: 'InputOtp 验证码', path: '/ui/input-otp', component: defineAsyncComponent(() => import('./InputOtp.vue')) },
   { slug: 'datepicker', label: 'DatePicker 日期选择器', path: '/ui/datepicker', component: defineAsyncComponent(() => import('./DatePicker.vue')) },
   { slug: 'timepicker', label: 'TimePicker 时间选择器', path: '/ui/timepicker', component: defineAsyncComponent(() => import('./TimePicker.vue')) },
@@ -139,7 +140,7 @@ const pickShowcaseItems = (slugs: string[]) => slugs.map((slug) => componentPage
 const showcaseGroups: ShowcaseNavGroup[] = [
   { title: '概览', icon: 'i-lucide:home', items: pickShowcaseItems(['overview', 'palette']) },
   { title: '布局', icon: 'i-lucide:panels-top-left', items: pickShowcaseItems(['splitter']) },
-  { title: '基础输入', icon: 'i-lucide:text-cursor-input', items: pickShowcaseItems(['input', 'input-otp', 'select', 'datepicker', 'timepicker', 'colorpicker', 'iconpicker', 'imageeditor', 'form', 'checkbox', 'radio', 'switch', 'slider', 'rate']) },
+  { title: '基础输入', icon: 'i-lucide:text-cursor-input', items: pickShowcaseItems(['input', 'captcha', 'input-otp', 'select', 'datepicker', 'timepicker', 'colorpicker', 'iconpicker', 'imageeditor', 'form', 'checkbox', 'radio', 'switch', 'slider', 'rate']) },
   { title: '操作导航', icon: 'i-lucide:mouse-pointer-click', items: pickShowcaseItems(['button', 'dropdown', 'tab', 'pagination']) },
   { title: '反馈浮层', icon: 'i-lucide:message-square-warning', items: pickShowcaseItems(['alert', 'message', 'tooltip', 'popconfirm', 'modal', 'drawer']) },
   { title: '数据展示', icon: 'i-lucide:table-2', items: pickShowcaseItems(['badge', 'tag', 'progress', 'qrcode', 'skeleton', 'millercolumns', 'table']) }

@@ -174,7 +174,7 @@ Component styles use semantic tokens such as `bg-primary`, `text-secondary`, `bo
 | --------------------- | --------------------------------------------------------------------------------------------- |
 | Layout                | `Splitter`, `SplitterPanel`                                                                   |
 | General               | `Button`, `ButtonGroup`, `Tag`, `Badge`, `BadgeRibbon`                                        |
-| Form                  | `Form`, `FormItem`, `Input`, `Autocomplete`, `InputTag`, `InputI18n`, `InputOtp`              |
+| Form                  | `Form`, `FormItem`, `Input`, `Autocomplete`, `InputTag`, `InputI18n`, `Captcha`, `InputOtp`   |
 | Selection             | `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `Select`                        |
 | Date and numeric      | `DatePicker`, `RangePicker`, `TimePicker`, `TimeRangePicker`, `Slider`, `ColorPicker`, `Rate` |
 | Media                 | `ImageEditor`, `IconPicker`                                                                   |

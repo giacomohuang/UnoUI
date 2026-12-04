@@ -1,6 +1,7 @@
 export * from './alert'
 export * from './badge'
 export * from './button'
+export * from './captcha'
 export * from './checkbox'
 export * from './colorpicker'
 export * from './config'

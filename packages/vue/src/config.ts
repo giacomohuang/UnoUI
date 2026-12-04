@@ -1,4 +1,6 @@
-import { reactive } from 'vue'
+import { markRaw, reactive } from 'vue'
+
+import type { CaptchaProvider } from './captcha'
 
 export type UnoUILanguageOption = {
   /** 标准化后的 BCP 47 语言码，如 zh-CN、en。 */
@@ -25,6 +27,8 @@ export type UnoUITranslateResult = {
 export type UnoUITranslate = (payload: UnoUITranslatePayload) => Promise<string | UnoUITranslateResult | null | undefined>
 
 export type UnoUIConfig = {
+  /** captcha 是宿主应用提供的图形验证码取题和校验服务。 */
+  captcha?: CaptchaProvider | null
   /** languages 是 InputI18n 等组件的默认语言选项。 */
   languages?: readonly UnoUILanguageOption[]
   /** rtlLanguages 是需要从右向左排版的语言 key。 */
@@ -77,15 +81,18 @@ export const DEFAULT_UNOUI_LANGUAGES: readonly UnoUILanguageOption[] = [
 
 export const DEFAULT_RTL_LANGUAGES = ['ar', 'he', 'fa', 'ur'] as const
 
-const unoUIConfig = reactive<Required<Pick<UnoUIConfig, 'languages' | 'rtlLanguages'>> & Pick<UnoUIConfig, 'locale' | 'translate'>>({
+const unoUIConfig = reactive<Required<Pick<UnoUIConfig, 'languages' | 'rtlLanguages'>> & Pick<UnoUIConfig, 'captcha' | 'locale' | 'translate'>>({
+  captcha: undefined,
   languages: DEFAULT_UNOUI_LANGUAGES,
   rtlLanguages: DEFAULT_RTL_LANGUAGES,
   locale: DEFAULT_UNOUI_LOCALE,
   translate: undefined
 })
 
-/** configureUnoUI 用于把宿主应用的语言、当前 locale 和翻译服务注入组件库。 */
+/** configureUnoUI 用于把宿主应用的语言、当前 locale、翻译服务和验证码后端注入组件库。 */
 export const configureUnoUI = (config: UnoUIConfig) => {
+  // 验证码服务可能是类实例或持有私有状态，保持原引用，避免深度响应式代理改变方法接收者。
+  if (config.captcha !== undefined) unoUIConfig.captcha = config.captcha ? markRaw(config.captcha) : null
   if (config.languages) unoUIConfig.languages = config.languages
   if (config.rtlLanguages) unoUIConfig.rtlLanguages = config.rtlLanguages
   if (config.locale !== undefined) unoUIConfig.locale = config.locale

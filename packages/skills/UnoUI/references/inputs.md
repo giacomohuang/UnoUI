@@ -1,6 +1,6 @@
 # Inputs
 
-Use this file for `Input`, `Autocomplete`, `InputTag`, `InputI18n`, and `InputOtp`.
+Use this file for `Input`, `Autocomplete`, `InputTag`, `InputI18n`, `Captcha`, and `InputOtp`.
 
 ## Contents
 
@@ -8,6 +8,7 @@ Use this file for `Input`, `Autocomplete`, `InputTag`, `InputI18n`, and `InputOt
 - Autocomplete
 - InputTag
 - InputI18n
+- Captcha
 - InputOtp
 
 ## Input
@@ -205,6 +206,82 @@ Slots:
 Expose:
 
 - None
+
+## Captcha
+
+`Captcha` renders a backend-provided image challenge and submits the user's answer to a host-owned adapter. Its `v-model` value is the one-time ticket issued after successful verification, not the answer.
+
+```ts
+import { configureUnoUI } from '@mcistudio/unoui-vue/config'
+import type { CaptchaProvider } from '@mcistudio/unoui-vue/captcha'
+
+const captchaProvider: CaptchaProvider = {
+  async getChallenge({ signal }) {
+    return (await fetch('/api/captcha/challenge', { signal, cache: 'no-store' })).json()
+  },
+  async verify({ challengeId, answer }, { signal }) {
+    return (
+      await fetch('/api/captcha/verify', {
+        method: 'POST',
+        signal,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ challengeId, answer })
+      })
+    ).json()
+  }
+}
+
+configureUnoUI({ captcha: captchaProvider })
+```
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { Captcha } from '@mcistudio/unoui-vue/captcha'
+
+const captchaTicket = ref('')
+</script>
+
+<template>
+  <Captcha v-model="captchaTicket" />
+</template>
+```
+
+Provider contract:
+
+- `getChallenge({ signal })` returns `{ id, image, expiresAt? }`; `image` is a URL or data URL. Production challenges should be rasterized PNG/WebP images.
+- `verify({ challengeId, answer }, { signal })` returns `{ verified: true, ticket, expiresAt? }` or `{ verified: false, message? }`.
+- The host backend must generate challenges, enforce attempt limits and expiration, and issue short-lived single-use tickets.
+- The component aborts stale requests and clears the ticket on refresh, failure, expiration, or provider changes.
+
+To keep characters readable while resisting OCR:
+
+- Render the challenge server-side and return a raster image. Do not return SVG with `<text>` nodes, raw answers, alt text, or metadata containing the answer.
+- Randomize per-character color, font family, weight, size, rotation, scale, shear, spacing, and baseline jitter.
+- Warp individual glyphs with a gentle nonlinear wave; avoid a single global tilt that leaves character templates intact.
+- Add several thin interference curves plus sparse dots and short strokes while preserving strong foreground/background contrast.
+- Keep the answer random, challenge TTL short, attempts server-limited, and the success ticket single-use. Client-side noise alone is not a security control.
+
+Props:
+
+- `modelValue`: verified ticket string
+- `provider`: optional per-instance override for `configureUnoUI({ captcha })`
+- `size`: `sm | md | lg`
+- `disabled`, `readonly`, `placeholder`, `ariaLabel`, `imageAlt`, `refreshAriaLabel`
+- `refreshOnFailure`: default `true`; rotate the challenge after a rejected answer
+- `maxlength`, `name`, `autocomplete`, `imageWidth`, `imageReferrerPolicy`
+- Status text props: `loadingText`, `verifyingText`, `verifiedText`, `requiredText`, `invalidText`, `loadErrorText`, `verifyErrorText`, `expiredText`, `hintText`
+
+Events:
+
+- `update:modelValue(ticket)`
+- `verified(CaptchaVerifySuccess)`, `invalid(CaptchaVerifyFailure)`
+- `load(CaptchaChallenge)`, `refresh(event?)`, `expired()`, `error(error)`
+- `focus(FocusEvent)`, `blur(FocusEvent)`
+
+Expose:
+
+- `verify(): Promise<boolean>`, `refresh(): Promise<void>`, `clear(): Promise<void>`, `focus()`, `blur()`
 
 ## InputOtp
 

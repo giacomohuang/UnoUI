@@ -9,7 +9,7 @@ Use this file as the first stop for component work. Load only the reference file
 | Setup, styles, UnoCSS preset, icons, theme, `configureUnoUI`                                     | `integration.md`       |
 | `Splitter`, `SplitterPanel`                                                                      | `layout.md`            |
 | `Button`, `ButtonGroup`, `Tag`                                                                   | `buttons-tags.md`      |
-| `Input`, `Autocomplete`, `InputTag`, `InputI18n`, `InputOtp`                                     | `inputs.md`            |
+| `Input`, `Autocomplete`, `InputTag`, `InputI18n`, `Captcha`, `InputOtp`                          | `inputs.md`            |
 | `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `Select`                           | `selection.md`         |
 | `DatePicker`, `RangePicker`, `TimePicker`, `TimeRangePicker`, `Slider`, `ColorPicker`            | `date-numeric.md`      |
 | `ImageEditor`, `IconPicker`                                                                      | `media.md`             |
@@ -37,6 +37,7 @@ Use this file as the first stop for component work. Load only the reference file
 | `Alert`                                          | `@mcistudio/unoui-vue/alert`         | `feedback-overlays.md` |
 | `Badge`, `BadgeRibbon`                           | `@mcistudio/unoui-vue/badge`         | `data-display.md`      |
 | `Button`, `ButtonGroup`                          | `@mcistudio/unoui-vue/button`        | `buttons-tags.md`      |
+| `Captcha`                                        | `@mcistudio/unoui-vue/captcha`       | `inputs.md`            |
 | `Checkbox`, `CheckboxGroup`                      | `@mcistudio/unoui-vue/checkbox`      | `selection.md`         |
 | `ColorPicker`                                    | `@mcistudio/unoui-vue/colorpicker`   | `date-numeric.md`      |
 | `DatePicker`, `RangePicker`                      | `@mcistudio/unoui-vue/datepicker`    | `date-numeric.md`      |

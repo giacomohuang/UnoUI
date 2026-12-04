@@ -174,7 +174,7 @@ document.documentElement.dataset.theme = 'dark'
 | ---------- | --------------------------------------------------------------------------------------------- |
 | 布局       | `Splitter`, `SplitterPanel`                                                                   |
 | 通用       | `Button`, `ButtonGroup`, `Tag`, `Badge`, `BadgeRibbon`                                        |
-| 表单       | `Form`, `FormItem`, `Input`, `Autocomplete`, `InputTag`, `InputI18n`, `InputOtp`              |
+| 表单       | `Form`, `FormItem`, `Input`, `Autocomplete`, `InputTag`, `InputI18n`, `Captcha`, `InputOtp`   |
 | 选择       | `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `Select`                        |
 | 日期和数值 | `DatePicker`, `RangePicker`, `TimePicker`, `TimeRangePicker`, `Slider`, `ColorPicker`, `Rate` |
 | 媒体       | `ImageEditor`, `IconPicker`                                                                   |
