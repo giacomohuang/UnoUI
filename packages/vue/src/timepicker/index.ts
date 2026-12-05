@@ -75,8 +75,8 @@ export const timePickerOption = cva('flex h-8 w-full items-center justify-center
       false: 'text-primary hover:bg-secondary'
     },
     disabled: {
-      true: 'pointer-events-none text-tertiary opacity-40',
-      false: ''
+      true: 'pointer-events-none cursor-not-allowed text-tertiary opacity-40',
+      false: 'cursor-pointer'
     }
   },
   defaultVariants: {

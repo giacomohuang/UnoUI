@@ -675,6 +675,15 @@ defineExpose({
   transition-duration: 150ms;
 }
 
+/* 下拉列表项统一使用手型指针，子元素通过继承获得。 */
+:deep(.dropdown-item-wrapper) {
+  cursor: pointer;
+}
+
+:deep(.dropdown-item-wrapper.pointer-events-none) {
+  cursor: not-allowed;
+}
+
 :deep(.dropdown-item-wrapper:not(.is-selected):hover),
 :deep(.dropdown-item-wrapper:not(.is-selected):hover > *) {
   --at-apply: '!bg-secondary/70';

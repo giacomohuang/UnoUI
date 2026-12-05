@@ -5,7 +5,7 @@ import { defineComponent, ref } from 'vue'
 
 import TimePicker from '../TimePicker.vue'
 import TimeRangePicker from '../TimeRangePicker.vue'
-import { timePickerValue, timePickerWrapper } from '../index'
+import { timePickerOption, timePickerValue, timePickerWrapper } from '../index'
 
 const cleanupBody = () => {
   document.body.innerHTML = ''
@@ -420,5 +420,13 @@ describe('TimeRangePicker', () => {
     expect(findRangeOption('end', 'second', '36')?.dataset.uiTimeRangePickerSelected).toBe('true')
     expect(scrollTo).toHaveBeenCalled()
     wrapper.unmount()
+  })
+})
+
+describe('timePickerOption 指针样式', () => {
+  it('可用选项使用 pointer，禁用选项使用 not-allowed', () => {
+    expect(timePickerOption({ selected: false, disabled: false })).toContain('cursor-pointer')
+    expect(timePickerOption({ selected: true, disabled: false })).toContain('cursor-pointer')
+    expect(timePickerOption({ selected: false, disabled: true })).toContain('cursor-not-allowed')
   })
 })
