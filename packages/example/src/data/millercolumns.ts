@@ -14,6 +14,7 @@ export const millerColumnsProps: ParamTableRow[] = [
   { name: 'showInfoPanel', type: 'boolean', default: 'true', desc: '是否显示右侧信息面板' },
   { name: 'infoPanelWidth', type: 'string', default: `'300px'`, desc: '右侧信息面板宽度' },
   { name: 'sortable', type: 'boolean', default: 'false', desc: '是否启用同列拖拽排序' },
+  { name: 'canExpand', type: '(parentId, item) => boolean', default: 'undefined', desc: '判断节点能否展开下一列，返回 false 时不再渲染该层之后的列' },
   { name: 'emptyText', type: 'string', default: `'空'`, desc: '空列提示文案' },
   { name: 'noDataText', type: 'string', default: `'暂无数据'`, desc: '无数据提示文案' },
   { name: 'radius', type: `'none' | 'sm' | 'md' | 'lg'`, default: `'lg'`, desc: '外层圆角' },
@@ -54,7 +55,8 @@ const resourceMap = new Map<MillerColumnsId, ResourceNode>([
   [1, { id: 1, pid: null, order: 0, name: '系统管理', type: '目录', status: '启用' }],
   [2, { id: 2, pid: null, order: 1, name: '地图管理', type: '目录', status: '启用' }],
   [3, { id: 3, pid: 1, order: 0, name: '角色管理', type: '页面', status: '启用' }],
-  [4, { id: 4, pid: 1, order: 1, name: '资源管理', type: '页面', status: '维护中' }]
+  [4, { id: 4, pid: 1, order: 1, name: '资源管理', type: '页面', status: '维护中' }],
+  [5, { id: 5, pid: 3, order: 0, name: '新增角色', type: '操作', status: '启用' }]
 ])
 </script>
 
@@ -70,6 +72,7 @@ const resourceMap = new Map<MillerColumnsId, ResourceNode>([
     min-height="360px"
     column-width="15rem"
     sortable
+    :can-expand="(parentId, item) => item?.type !== '操作'"
   >
     <template #col-title="{ colIndex, itemCount }">
       <span>第 {{ colIndex + 1 }} 层</span>

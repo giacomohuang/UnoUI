@@ -66,6 +66,8 @@ const props = withDefaults(
     showInfoPanel?: boolean
     /** sortable 控制节点是否可拖拽排序。 */
     sortable?: boolean
+    /** canExpand 决定某个节点能否展开下一列，返回 false 时该层之后不再渲染列。 */
+    canExpand?: (parentId: MillerColumnsParentId, item: T | null) => boolean
     /** emptyText 是空列文案。 */
     emptyText?: string
     /** noDataText 是无数据文案。 */
@@ -141,7 +143,9 @@ const columns = computed<MillerColumnsColumnState<T>[]>(() => {
   if (!hasData.value) return []
 
   const parentIds: MillerColumnsParentId[] = [null, ...selectedIds.value]
-  return parentIds.map((parentId) => ({
+  const collapsedIndex = parentIds.findIndex((parentId, index) => index > 0 && !isExpandable(parentId))
+  const visibleParentIds = collapsedIndex === -1 ? parentIds : parentIds.slice(0, collapsedIndex)
+  return visibleParentIds.map((parentId) => ({
     parentId,
     items: getChildren(parentId)
   }))
@@ -181,6 +185,17 @@ function getChildren(parentId: MillerColumnsParentId) {
 
 function hasChildren(id: MillerColumnsId) {
   return getChildren(id).length > 0
+}
+
+/**
+ * 节点能否展开下一列。
+ *
+ * 默认恒为 true；调用方传入 `canExpand` 后，被判定为不可展开的节点只保留自己的列，
+ * 不会再补一列空内容（例如只能作为授权粒度、不允许挂子级的节点）。
+ */
+function isExpandable(parentId: MillerColumnsParentId) {
+  if (parentId === null) return true
+  return props.canExpand?.(parentId, getItemById(parentId)) ?? true
 }
 
 function isSelected(id: MillerColumnsId, columnIndex: number) {
@@ -280,7 +295,8 @@ function syncAfterSelectionChanged(previousScrollLeft = 0) {
 
     const scrollElement = getScrollElement(viewportRef.value)
     if (scrollElement) scrollElement.scrollTo({ left: previousScrollLeft, behavior: 'instant' })
-    scrollToColumn(selectedIds.value.length)
+    // 不可展开的节点不渲染下一列，滚动目标要以上实际渲染的列为准。
+    scrollToColumn(Math.min(selectedIds.value.length, Math.max(0, columns.value.length - 1)))
     scheduleResize()
   })
 }
@@ -379,7 +395,7 @@ onBeforeUnmount(() => {
                 </div>
                 <div class="ml-3 flex min-w-0 items-center gap-2">
                   <slot name="item-right" :item="item" :active="isSelected(getItemId(item), columnIndex)" :colIndex="columnIndex" />
-                  <span v-if="hasChildren(getItemId(item))" class="i-lucide:chevron-right ml-auto size-4 shrink-0 text-current opacity-65" aria-hidden="true" />
+                  <span v-if="hasChildren(getItemId(item)) && isExpandable(getItemId(item))" class="i-lucide:chevron-right ml-auto size-4 shrink-0 text-current opacity-65" aria-hidden="true" />
                 </div>
               </li>
             </ul>

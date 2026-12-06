@@ -282,6 +282,7 @@ Props:
 - `columnWidth`, `colWidth`
 - `showInfoPanel`, `infoPanelWidth`
 - `sortable`
+- `canExpand`: `(parentId, item) => boolean`, return `false` to stop rendering the next column for that node (use it for leaf-only or action-level nodes that must not have children)
 - `emptyText`, `noDataText`
 - `radius`, `bordered`, `autoHideScrollbar`
 - `ariaLabel`

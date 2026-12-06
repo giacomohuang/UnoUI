@@ -2,11 +2,11 @@
   <section id="showcase-miller-columns" class="scroll-mt-6 rounded-lg border border-medium bg-primary">
     <div class="border-b border-medium px-4 py-3">
       <h2 class="text-base font-bold text-primary">MillerColumns</h2>
-      <p class="mt-1 text-xs text-tertiary">用于资源、角色等扁平层级数据的多列浏览、路径选择、详情展示和同级拖拽排序。</p>
+      <p class="mt-1 text-xs text-tertiary">用于资源、角色等扁平层级数据的多列浏览、路径选择、详情展示和同级拖拽排序。操作类节点不能挂子级，用 <code class="text-brand">canExpand</code> 可让选中它时不再补一列空内容。</p>
     </div>
 
     <div class="grid gap-5 p-4">
-      <MillerColumns v-model="selectedIds" :data-source="resourceMap" id-key="id" parent-id-key="pid" order-key="order" width="100%" height="360px" min-height="360px" column-width="15rem" info-panel-width="280px" sortable @select="handleSelect" @reorder="handleReorder">
+      <MillerColumns v-model="selectedIds" :data-source="resourceMap" id-key="id" parent-id-key="pid" order-key="order" width="100%" height="360px" min-height="360px" column-width="15rem" info-panel-width="280px" sortable :can-expand="canExpandNode" @select="handleSelect" @reorder="handleReorder">
         <template #col-title="{ colIndex }">
           <span>{{ `第 ${colIndex + 1} 层` }}</span>
         </template>
@@ -108,7 +108,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { MillerColumns, type MillerColumnsId, type MillerColumnsSelectEvent } from '@mcistudio/unoui-vue/millercolumns'
+import { MillerColumns, type MillerColumnsId, type MillerColumnsParentId, type MillerColumnsSelectEvent } from '@mcistudio/unoui-vue/millercolumns'
 import { TabPane, Tabs } from '@mcistudio/unoui-vue/tab'
 import CodeBlock from '@/components/CodeBlock.vue'
 import ParamTable from '@/components/ParamTable.vue'
@@ -163,6 +163,16 @@ function getNodeIcon(item: ResourceNode, active = false) {
     操作: 'i-lucide:mouse-pointer-click text-green-500'
   }
   return `${iconMap[item.type]} ${active ? 'text-white!' : ''}`
+}
+
+/**
+ * 操作类节点是授权的最小粒度，不能再挂子级。
+ *
+ * 返回 false 时组件只保留该节点所在的列，不会在右侧补一列「空」，
+ * 避免把「没有下级」表现成看起来可继续下钻的一层。
+ */
+function canExpandNode(_parentId: MillerColumnsParentId, item: ResourceNode | null) {
+  return item?.type !== '操作'
 }
 
 function handleSelect(event: MillerColumnsSelectEvent<ResourceNode>) {

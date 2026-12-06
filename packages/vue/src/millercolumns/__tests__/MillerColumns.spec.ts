@@ -2,8 +2,8 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
 
-import MillerColumns from '../MillerColumns.vue'
 import type { MillerColumnsId } from '..'
+import MillerColumns from '../MillerColumns.vue'
 
 vi.mock('simplebar-vue', () => ({
   default: defineComponent({
@@ -52,6 +52,7 @@ type MillerColumnsTestProps = {
   showInfoPanel?: boolean
   sortable?: boolean
   noDataText?: string
+  canExpand?: (parentId: MillerColumnsId, item: TreeNode | null) => boolean
 }
 
 const mountMillerColumns = (props: MillerColumnsTestProps = {}) =>
@@ -94,6 +95,20 @@ describe('MillerColumns', () => {
     expect(wrapper.findAll('[data-ui-miller-columns-column="true"]')).toHaveLength(3)
     expect(wrapper.text()).toContain('子节点 A-1')
     expect(wrapper.find('[data-ui-miller-columns-empty="true"]').text()).toBe('空')
+    expect(wrapper.find('[data-test="info"]').text()).toBe('子节点 A-1')
+    wrapper.unmount()
+  })
+
+  it('omits the next column when canExpand rejects the selected node', () => {
+    const wrapper = mountMillerColumns({
+      modelValue: [1, 3],
+      showInfoPanel: true,
+      canExpand: (parentId) => parentId !== 3
+    })
+
+    expect(wrapper.findAll('[data-ui-miller-columns-column="true"]')).toHaveLength(2)
+    expect(wrapper.find('[data-ui-miller-columns-empty="true"]').exists()).toBe(false)
+    expect(wrapper.find('[data-id="3"]').attributes('data-active')).toBe('true')
     expect(wrapper.find('[data-test="info"]').text()).toBe('子节点 A-1')
     wrapper.unmount()
   })
