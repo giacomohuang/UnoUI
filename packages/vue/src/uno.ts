@@ -62,6 +62,11 @@ const semanticColorValue = (group: keyof typeof semanticColorGroups, level: stri
   return opacity !== undefined ? `color-mix(in oklab, ${color} ${opacity}%, transparent)` : color
 }
 
+const semanticDividePreflight = () =>
+  Object.keys(borderColors)
+    .map((level) => `:where(.divide-${level}>:not(:last-child)) {\n  border-color: var(--color-border-${level});\n}`)
+    .join('\n')
+
 const semanticColorPreflight = (theme: Readonly<UnoUITheme>) => {
   const buildVariables = (mode: 0 | 1) =>
     Object.entries(semanticColorGroups)
@@ -72,7 +77,7 @@ const semanticColorPreflight = (theme: Readonly<UnoUITheme>) => {
       )
       .join('\n')
 
-  return `:root,\n[data-theme="light"] {\n${buildVariables(0)}\n}\n\n[data-theme="dark"] {\n${buildVariables(1)}\n}`
+  return `:root,\n[data-theme="light"] {\n${buildVariables(0)}\n}\n\n[data-theme="dark"] {\n${buildVariables(1)}\n}\n\n${semanticDividePreflight()}`
 }
 
 export const unoUISemanticColorRules: Rule<UnoUITheme>[] = (Object.entries(semanticColorGroups) as Array<[keyof typeof semanticColorGroups, (typeof semanticColorGroups)[keyof typeof semanticColorGroups]]>).map(([group, config]): Rule<UnoUITheme> => {
@@ -129,15 +134,27 @@ export const unoUIRules: Rule<UnoUITheme>[] = [
   ]
 ]
 
+// presetWind4 自带 light / dark 色板，会抢占 border-light、border-dark 等语义边框类，导致暗色下外框回退为浅色。
+const createWind4Preset = () => {
+  const wind4 = presetWind4({
+    dark: {
+      light: '[data-theme="light"]',
+      dark: '[data-theme="dark"]'
+    }
+  })
+  const theme = wind4.theme as Record<string, unknown> | undefined
+  const colors = theme?.colors as Record<string, unknown> | undefined
+  if (theme && colors) {
+    const { light: _light, dark: _dark, ...rest } = colors
+    wind4.theme = { ...theme, colors: rest } as typeof wind4.theme
+  }
+  return wind4
+}
+
 export const presetUnoUI = definePreset(() => ({
   name: '@mcistudio/unoui-vue',
   presets: [
-    presetWind4({
-      dark: {
-        light: '[data-theme="light"]',
-        dark: '[data-theme="dark"]'
-      }
-    }),
+    createWind4Preset(),
     presetIcons({
       extraProperties: {
         display: 'inline-block',
