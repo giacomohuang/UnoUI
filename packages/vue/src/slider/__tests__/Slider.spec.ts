@@ -233,6 +233,90 @@ describe('Slider', () => {
     wrapper.unmount()
   })
 
+  it('closes tooltip after drag release outside the handle', async () => {
+    const wrapper = mount(Slider, {
+      props: {
+        modelValue: 20,
+        tooltip: {
+          formatter: (value: number) => `${value}%`
+        }
+      },
+      attachTo: document.body
+    })
+    const root = wrapper.find('[data-ui-slider="true"]')
+    const handle = wrapper.find('[data-ui-slider-handle="true"]')
+
+    mockSliderRect(root.element)
+    mockSliderRect(handle.element, {
+      left: 38,
+      top: 14,
+      width: 12,
+      height: 12,
+      right: 50,
+      bottom: 26
+    })
+    await dispatchPointer(handle.element, 'pointerdown', {
+      button: 0,
+      clientX: 44,
+      clientY: 20
+    })
+    await wrapper.vm.$nextTick()
+    // 指针捕获到根节点后手柄会先收到 pointerleave，此时拖拽中需保留激活态。
+    await handle.trigger('pointerleave')
+    window.dispatchEvent(createPointerEvent('pointermove', { clientX: 150, clientY: 20 }))
+    await wrapper.vm.$nextTick()
+    window.dispatchEvent(createPointerEvent('pointerup', { clientX: 150, clientY: 20 }))
+    await wrapper.vm.$nextTick()
+    await flushFrame()
+
+    expect(handle.classes()).not.toContain('scale-110')
+    expect((document.body.querySelector('[data-ui-tooltip="true"]') as HTMLElement).style.display).toBe('none')
+    wrapper.unmount()
+  })
+
+  it('keeps tooltip open on release over the handle and closes on pointer leave', async () => {
+    const wrapper = mount(Slider, {
+      props: {
+        modelValue: 20,
+        tooltip: {
+          formatter: (value: number) => `${value}%`
+        }
+      },
+      attachTo: document.body
+    })
+    const root = wrapper.find('[data-ui-slider="true"]')
+    const handle = wrapper.find('[data-ui-slider-handle="true"]')
+
+    mockSliderRect(root.element)
+    mockSliderRect(handle.element, {
+      left: 38,
+      top: 14,
+      width: 12,
+      height: 12,
+      right: 50,
+      bottom: 26
+    })
+    await dispatchPointer(handle.element, 'pointerdown', {
+      button: 0,
+      clientX: 44,
+      clientY: 20
+    })
+    await handle.trigger('pointerleave')
+    window.dispatchEvent(createPointerEvent('pointerup', { clientX: 44, clientY: 20 }))
+    await wrapper.vm.$nextTick()
+    await flushFrame()
+
+    expect(handle.classes()).toContain('scale-110')
+    expect((document.body.querySelector('[data-ui-tooltip="true"]') as HTMLElement).style.display).not.toBe('none')
+
+    await handle.trigger('pointerleave')
+    await wrapper.vm.$nextTick()
+    await flushFrame()
+    expect(handle.classes()).not.toContain('scale-110')
+    expect((document.body.querySelector('[data-ui-tooltip="true"]') as HTMLElement).style.display).toBe('none')
+    wrapper.unmount()
+  })
+
   it('swaps active handles when range handles cross while dragging', async () => {
     const wrapper = mount(Slider, {
       props: {

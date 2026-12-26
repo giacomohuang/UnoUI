@@ -625,6 +625,20 @@ function handleDocumentPointerUp(event?: PointerEvent) {
   dragging.value = null
   commitValues(completeValues, 'changeComplete')
   dragValues.value = null
+  const activeIndex = activeHandleIndex.value
+  // 拖拽期间指针捕获到滑块根节点，手柄按钮可能已提前触发 pointerleave 并被忽略；
+  // 松手后按落点核对，避免手柄保持激活导致受控 Tooltip 移开后仍不消失。
+  if (event?.type === 'pointercancel' || activeIndex >= 0 && !isPointerInsideHandle(activeIndex, event)) {
+    activeHandleIndex.value = -1
+  }
+}
+
+/** 判断指针松开位置是否仍落在指定手柄上；用于拖拽结束后的激活状态兜底清理。 */
+function isPointerInsideHandle(index: number, event?: PointerEvent) {
+  const element = handleRefs.value[index]
+  if (!element || !event) return false
+  const rect = element.getBoundingClientRect()
+  return event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom
 }
 
 function getKeyOffset(event: KeyboardEvent) {
