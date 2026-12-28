@@ -6,7 +6,7 @@ allowBuilds:
   vue-demi: true
 
 minimumReleaseAgeExclude:
-  - "@mcistudio/unoui-vue@1.3.5"
+  - "@mcistudio/unoui-vue@1.3.6"
 
 onlyBuiltDependencies:
   - "@parcel/watcher"
