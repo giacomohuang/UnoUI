@@ -606,6 +606,12 @@ const getSortIcon = (column: TableColumn<T>) => {
   z-index: 11;
 }
 
+/* 每个单元格建立独立层叠上下文，避免普通单元格内的高 z-index 内容（如 Switch 的 input z-20）参与外层比较，盖住固定列单元格导致点击穿透。 */
+.ui-table td,
+.ui-table th {
+  isolation: isolate;
+}
+
 thead .ui-table__cell--fixed-left {
   z-index: 32;
 }
