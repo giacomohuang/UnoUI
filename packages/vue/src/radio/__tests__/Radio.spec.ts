@@ -190,6 +190,7 @@ describe('Radio', () => {
     expect(selected.classes()).toContain('text-brand-500')
     expect(selected.classes()).toContain('transition-[background-color,color]')
     expect(selected.classes()).not.toContain('transition-colors')
+    expect(selected.classes().some((className) => className.includes('focus-within'))).toBe(false)
     expect(selected.classes()).not.toContain('z-1')
     expect(unselected.classes()).not.toContain('hover:z-1')
     expect(selected.find('span.select-none').classes()).toEqual(expect.arrayContaining(['inline-flex', 'h-[1lh]', 'items-center', 'justify-center']))

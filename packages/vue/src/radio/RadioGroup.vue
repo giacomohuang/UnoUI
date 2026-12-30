@@ -99,10 +99,6 @@ provide(radioGroupContextKey, {
   z-index: 2;
 }
 
-.ui-radio-group--button :deep(> .ui-radio-button:focus-within) {
-  z-index: 3;
-}
-
 /* Tooltip 按默认方式渲染一个触发器节点；允许这个单子节点包装器参与按钮组拼接，
  * 避免提示层破坏相邻 Radio 的边框重叠和圆角规则。 */
 .ui-radio-group--button :deep(> [data-ui-tooltip-trigger] > .ui-radio-button[data-checked='true']) {
@@ -112,10 +108,6 @@ provide(radioGroupContextKey, {
 .ui-radio-group--button :deep(> [data-ui-tooltip-trigger] > .ui-radio-button[data-disabled='false']:hover),
 .ui-radio-group--button :deep(> [data-ui-tooltip-trigger] > .ui-radio-button[data-disabled='false']:active) {
   z-index: 2;
-}
-
-.ui-radio-group--button :deep(> [data-ui-tooltip-trigger] > .ui-radio-button:focus-within) {
-  z-index: 3;
 }
 
 .ui-radio-group--button[data-direction='horizontal'] :deep(> .ui-radio-button:has(+ .ui-radio-button)) {

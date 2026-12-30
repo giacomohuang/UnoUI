@@ -126,7 +126,7 @@ export const radioLabel = cva('inline-flex w-fit items-center align-middle trans
 })
 
 /** radioButton 定义 Radio 按钮形态的外层标签样式。 */
-export const radioButton = cva('ui-radio-button relative z-0 inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-md border font-medium align-middle outline-none transition-[background-color,color] duration-150 focus-within:(ring-2 ring-brand-400/30 ring-offset-1 ring-offset-primary)', {
+export const radioButton = cva('ui-radio-button relative z-0 inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-md border font-medium align-middle outline-none transition-[background-color,color] duration-150', {
   variants: {
     size: {
       sm: 'px-3 py-1 text-sm/5',
