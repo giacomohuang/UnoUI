@@ -2,7 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import Select from '../Select.vue'
-import { selectInner, selectWrapper } from '../index'
+import { selectFilterInput, selectInner, selectWrapper } from '../index'
 
 const options = [
   { label: '按钮', value: 'button' },
@@ -45,6 +45,10 @@ describe('Select', () => {
     expect(selectInner({ size: 'md' })).toContain('py-2')
     expect(selectInner({ size: 'lg' })).toContain('py-2')
     expect(selectInner({ size: 'md', multiple: true })).toContain('py-1.5')
+    expect(selectInner()).toContain('relative')
+    expect(selectFilterInput({ size: 'md' })).toContain('absolute inset-0')
+    expect(selectFilterInput({ size: 'md' })).toContain('h-full')
+    expect(selectFilterInput({ size: 'md' })).toContain('px-3')
   })
 
   it('renders selected label and clears value', async () => {
@@ -197,6 +201,23 @@ describe('Select', () => {
 
     expect(wrapper.text()).not.toContain('请选择')
     expect(wrapper.find('input').attributes('placeholder')).toBe('请选择')
+    wrapper.unmount()
+  })
+
+  it('stretches the filterable single input over the trigger padding', () => {
+    const wrapper = mount(Select, {
+      props: {
+        options,
+        filterable: true
+      },
+      attachTo: document.body
+    })
+
+    const input = wrapper.find('input')
+    expect(input.classes()).toContain('absolute')
+    expect(input.classes()).toContain('inset-0')
+    expect(input.classes()).toContain('h-full')
+    expect(input.classes()).toContain('px-3')
     wrapper.unmount()
   })
 

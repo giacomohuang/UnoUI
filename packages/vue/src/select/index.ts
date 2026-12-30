@@ -48,7 +48,7 @@ export const selectWrapper = cva('group/ui-select relative inline-flex w-full mi
 })
 
 /** selectInner 定义 Select 内部文本和标签容器排版。 */
-export const selectInner = cva('min-w-0 flex-1 items-center text-inherit', {
+export const selectInner = cva('relative min-w-0 flex-1 items-center text-inherit', {
   variants: {
     size: {
       sm: 'px-2 text-sm/5',
@@ -72,6 +72,24 @@ export const selectInner = cva('min-w-0 flex-1 items-center text-inherit', {
     { size: 'md', multiple: true, class: 'py-1.5' },
     { size: 'lg', multiple: true, class: 'py-2' }
   ]
+})
+
+/**
+ * selectFilterInput 定义单选过滤输入框的排版。
+ *
+ * 输入框铺满整个触发器内层（含上下内边距），让字母下延部（如 g）不被行高裁切。
+ */
+export const selectFilterInput = cva('absolute inset-0 h-full w-full border-0 bg-transparent py-0 text-inherit outline-none placeholder:text-tertiary/60 disabled:cursor-not-allowed', {
+  variants: {
+    size: {
+      sm: 'px-2 leading-7',
+      md: 'px-3 leading-8',
+      lg: 'px-4 leading-9'
+    }
+  },
+  defaultVariants: {
+    size: 'md'
+  }
 })
 
 /** selectOption 定义 Select 下拉选项样式。 */

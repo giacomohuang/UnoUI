@@ -2,7 +2,7 @@
 import { clsx } from 'clsx'
 import { computed, nextTick, onMounted, onUnmounted, ref, useAttrs, useSlots, watch, type CSSProperties } from 'vue'
 
-import { selectInner, selectOption, selectWrapper, type SelectModelValue, type SelectOption, type SelectProps, type SelectValue } from '.'
+import { selectFilterInput, selectInner, selectOption, selectWrapper, type SelectModelValue, type SelectOption, type SelectProps, type SelectValue } from '.'
 import { Dropdown } from '../dropdown'
 import { Tag } from '../tag'
 
@@ -355,9 +355,9 @@ defineExpose({
               <Tag v-if="collapsedTagCount > 0" color="gray" size="sm" radius="sm">+{{ collapsedTagCount }}</Tag>
             </template>
             <span v-else-if="!filterable" class="text-tertiary/60">{{ placeholder }}</span>
-            <span v-if="filterable" class="relative min-w-12 flex-1 self-stretch">
+            <span v-if="filterable" class="flex min-h-5 min-w-12 flex-1 items-center self-stretch">
               <input
-                class="absolute inset-0 h-full w-full border-0 bg-transparent p-0 text-sm outline-none placeholder:text-tertiary/60"
+                class="h-5 w-full border-0 bg-transparent p-0 text-sm leading-5 outline-none placeholder:text-tertiary/60"
                 :value="query"
                 :placeholder="hasValue ? '' : placeholder"
                 :disabled="disabled"
@@ -369,18 +369,17 @@ defineExpose({
             </span>
           </template>
           <template v-else>
-            <span v-if="filterable" class="relative min-w-0 flex-1 self-stretch">
-              <input
-                class="absolute inset-0 h-full w-full border-0 bg-transparent p-0 text-inherit outline-none placeholder:text-tertiary/60 disabled:cursor-not-allowed"
-                :value="inputDisplayValue"
-                :placeholder="placeholder"
-                :disabled="disabled"
-                @input="handleQueryInput"
-                @focus="handleFocus"
-                @blur="handleBlur"
-                @keydown.stop="handleKeydown"
-              />
-            </span>
+            <input
+              v-if="filterable"
+              :class="selectFilterInput({ size })"
+              :value="inputDisplayValue"
+              :placeholder="placeholder"
+              :disabled="disabled"
+              @input="handleQueryInput"
+              @focus="handleFocus"
+              @blur="handleBlur"
+              @keydown.stop="handleKeydown"
+            />
             <span v-else :class="valueTextClass">{{ displayLabel || placeholder }}</span>
           </template>
         </div>
